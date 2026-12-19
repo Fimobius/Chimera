@@ -1,7 +1,16 @@
 Chimera
 Copyright 2026 Fimobius and Chimera contributors
 
-Original Chimera code is licensed under the Apache License, Version 2.0.
+SPDX-License-Identifier: GPL-3.0-only
+
+Chimera is free software. You may redistribute and modify it under the
+terms of the GNU General Public License, version 3 only, as published by
+the Free Software Foundation. It comes WITHOUT ANY WARRANTY, including
+the implied warranties of MERCHANTABILITY and FITNESS FOR A PARTICULAR
+PURPOSE. See LICENSE for the full terms (Chimera-LICENSE.txt in builds).
+
+Project source: https://github.com/Fimobius/Chimera
+The earlier v0.1.0 and v0.2.0 tags retain their Apache-2.0 terms.
 Third-party components retain their respective licenses and copyright notices.
 
 Includes adaptations of CodexFlow (Apache-2.0), copyright 2025–2026 Lulu,

@@ -47,6 +47,9 @@ for(const name of ['main.cjs','preload.cjs','mermaid.min.js','package.json'])inc
 for(const dir of ['ui','cmaps','standard_fonts'])directory('dist/'+dir,app+dir+'/')
 include('Chimera.ico',app+'icon.ico')
 directory('licenses',app+'licenses/')
+// Preserve Electron's top-level LICENSE and the dependency notices.
+include('LICENSE',app+'licenses/Chimera-LICENSE.txt')
+include('NOTICE',app+'licenses/Chimera-NOTICE.txt')
 const report=notices('.local/packaging/NOTICE.txt')
 if(report.missing.length)throw Error('需要补全第三方许可 '+JSON.stringify(report.missing))
 include('.local/packaging/NOTICE.txt',app+'licenses/NOTICE.txt')

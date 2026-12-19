@@ -1,5 +1,7 @@
 # Chimera · 多 Agent 桌面工作台
 
+[关于 Chimera](ABOUT.md) · [当前源码许可 GPL-3.0](LICENSE)
+
 在 Windows 上用一个窗口继续 Codex 和 Claude Code 会话、连接本机 DSH / Gemini、整理项目资料。每条对话有独立草稿，项目笔记按次选择，模型和文件权限由当前客户端提供。
 
 [下载 Windows x64](https://github.com/Fimobius/Chimera/releases/download/v0.2.0/Chimera-0.2.0-Windows-x64.zip) · [21 页中文手册](output/pdf/Chimera-0.2.0-使用手册.pdf) · [上手图解](docs/14-上手图解.md) · [更新记录](docs/12-版本说明.md) · [历史版本](https://github.com/Fimobius/Chimera/releases)
@@ -76,4 +78,6 @@ git worktree add --detach ../Chimera-review-v0.2.0 v0.2.0
 
 ## 许可证
 
-Chimera 原创代码采用 [Apache License 2.0](LICENSE)，允许商用、修改及再分发。再分发时请保留许可及适用的声明，标明修改。参见 [NOTICE](NOTICE) 和[上游来源与改动记录](licenses/UPSTREAM.md)。第三方组件沿用各自许可。外部客户端、模型和服务另受各自条款约束。
+主分支的 Chimera 原创代码采用 [GNU 通用公共许可证第 3 版](LICENSE)（`GPL-3.0-only`）。允许商用、修改和收费分发。仅在本地使用和修改无需公开源码。向他人分发受 GPL 覆盖的改版时，须按 GPL 第 3 版授权、保留声明并标明修改。分发二进制程序时，须按许可证第 6 条向接收者提供完整对应源码或合规的获取方式。
+
+已发布的 [v0.1.0](https://github.com/Fimobius/Chimera/blob/v0.1.0/LICENSE) 和 [v0.2.0](https://github.com/Fimobius/Chimera/blob/v0.2.0/LICENSE) 仍按当时的 Apache-2.0 许可提供。第三方组件保留各自许可，详见 [NOTICE](NOTICE) 和[上游来源与改动记录](licenses/UPSTREAM.md)。外部客户端、模型和服务另受各自条款约束。

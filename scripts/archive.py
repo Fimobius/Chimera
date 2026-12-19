@@ -40,8 +40,13 @@ def fingerprint(directory, files):
 def check_paths(files):
     guide='Chimera-'+release_version+'-使用手册.pdf'
     require({guide,'Chimera.exe', '使用说明.txt', '版本说明.txt', 'resources/app/main.cjs',
-             'resources/app/preload.cjs', 'resources/app/licenses/NOTICE.txt'}.issubset(files),
+             'resources/app/preload.cjs', 'resources/app/licenses/NOTICE.txt',
+             'resources/app/licenses/Chimera-LICENSE.txt',
+             'resources/app/licenses/Chimera-NOTICE.txt'}.issubset(files),
             '发行文件不完整')
+    for name in ('LICENSE', 'NOTICE'):
+        require(filehash(root / name) == filehash(program / 'resources/app/licenses' / ('Chimera-' + name + '.txt')),
+                '请重新打包以更新 ' + name)
     require(len({s.casefold() for s in files}) == len(files), '重复文件名')
     for s in files:
         p = PurePosixPath(s)
