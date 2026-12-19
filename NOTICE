@@ -1,0 +1,12 @@
+Chimera
+Copyright 2026 Fimobius and Chimera contributors
+
+Original Chimera code is licensed under the Apache License, Version 2.0.
+Third-party components retain their respective licenses and copyright notices.
+
+Includes adaptations of CodexFlow (Apache-2.0), copyright 2025–2026 Lulu,
+and Nimbalyst (MIT). The licenses directory contains upstream texts and
+UPSTREAM.md describes source revisions, attribution and modifications.
+For packaged builds, see resources/app/licenses, the bundled PDF.js font
+and CMap notices, and Electron's LICENSE and LICENSES.chromium.html.
+No license to the external AI clients, accounts, models or services is granted.

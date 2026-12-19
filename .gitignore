@@ -1,0 +1,17 @@
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/LICENSE
+!/NOTICE
+!/app/
+!/docs/
+!/SHA256SUMS
+.env*
+*.key
+*.pem
+*.sqlite*
+node_modules/
+.local/
+本地数据/
+.runtime/
