@@ -1,0 +1,11 @@
+.drag-active,.drag-active *{cursor:grabbing!important}
+.drag-active .hover-only{display:none!important}
+.drag-active .drag-source{opacity:.55}
+.sidebar [data-drop=inside],.sidebar [data-drop=inside]:hover{background:var(--tint);box-shadow:inset 0 0 0 1.5px var(--accent);color:var(--accent);border-radius:8px}
+.sidebar [data-drop=before]{box-shadow:0 -2px var(--accent)}
+.sidebar [data-drop=after]{box-shadow:0 2px var(--accent)}
+.drag-tag{pointer-events:none;position:fixed;z-index:80;max-width:370px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;padding:6px 12px;border-radius:9px;box-shadow:var(--shadow);background:var(--strong);color:var(--inverse);font-size:12px}
+.drag-tag.can-drop{background:#2758bf;color:white}
+.sidebar .entry-text .link-mark,.sidebar .folder-toggle .link-mark{width:13px;color:var(--accent)}
+.sidebar .empty-branch{padding-left:12px}
+.sidebar .expand-rows{font-size:12px;color:var(--muted);height:25px}

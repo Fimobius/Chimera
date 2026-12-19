@@ -1,0 +1,44 @@
+{
+  "name": "chimera-workbench",
+  "productName": "Chimera",
+  "version": "0.2.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "dist/main.cjs",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "tsc --noEmit",
+    "test": "node --import tsx --test --test-concurrency=1 tests/*.test.ts",
+    "start": "electron .",
+    "desktop": "node --import tsx scripts/desktop.mjs",
+    "package": "node scripts/package.mjs",
+    "verify": "node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "fflate": "^0.8.2",
+    "katex": "0.19.1",
+    "lucide-react": "^0.577.0",
+    "mermaid": "11.12.3",
+    "pdfjs-dist": "6.5.438",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "react-markdown": "^10.1.0",
+    "rehype-katex": "7.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "6.0.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "electron": "45.8.1",
+    "esbuild": "^0.27.3",
+    "playwright-core": "^1.58.2",
+    "resedit": "3.1.1",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.1"
+  }
+}

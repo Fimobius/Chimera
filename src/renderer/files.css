@@ -1,0 +1,17 @@
+.files .find{margin:9px 0 13px}
+.files .fields button{height:33px}
+dialog:has(.document-preview){width:min(840px,91vw)}
+dialog:has(.is-pdf){width:min(1160px,93vw)}
+dialog:has(.document-preview) .modal-title h2{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pages{margin:6px auto 12px;font-size:13px;color:var(--soft)}
+.pages input{border:1px solid var(--edge);border-radius:7px;width:58px;text-align:center;padding:3px}
+.paper-grid{display:grid;gap:18px;height:min(52vh,680px)}
+.paper-grid.is-pdf{grid-template-columns:minmax(0,1.5fr) minmax(230px,1fr)}
+.paper-canvas{background:#dddddf;border-radius:9px;overflow:auto;min-height:0;padding:12px}
+.paper-canvas canvas{display:block;margin:auto;background:white;box-shadow:0 1px 8px #0001}
+.paper-text{display:flex;flex-direction:column;min-height:0;gap:9px;min-width:0}
+.paper-text textarea{flex:1;width:100%;padding:12px 15px;font-size:14px;line-height:1.75;resize:none;border:1px solid var(--line);border-radius:10px;background:var(--side);tab-size:4}
+.document-preview .paper-text h4{margin:0}
+.document-preview footer .btn{flex-shrink:0}
+.document-preview .status{max-height:90px;overflow:auto}
+@media(max-height:690px){.paper-grid{height:41vh}}

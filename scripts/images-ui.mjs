@@ -1,0 +1,87 @@
+import {programExe} from './paths.mjs'
+import {_electron} from 'playwright-core'
+import assert from 'node:assert/strict'
+import {resolve} from 'node:path'
+import {isolatedDesktop} from '../tests/support/desktop.ts'
+import {until,response} from '../tests/support/model.ts'
+
+let release
+const gate=new Promise(r=>release=r)
+const ui=await isolatedDesktop(_electron,async(_,res,n)=>{
+  if(n===1)await gate
+  response(res,'图文回复 '+n)
+},{binary:resolve(programExe)})
+const btn=name=>ui.page.getByRole('button',{name,exact:true})
+const editor=()=>ui.page.getByRole('textbox',{name:'输入消息'})
+const pictures=()=>ui.page.locator('.composer .photos img')
+const paste=async()=>ui.page.evaluate(async()=>{
+  const canvas=document.createElement('canvas')
+  canvas.width=310;canvas.height=180
+  const ctx=canvas.getContext('2d')
+  ctx.fillStyle='#f2f5fe';ctx.fillRect(0,0,310,180)
+  ctx.fillStyle='#316cc2';ctx.fillRect(23,65,67,88);ctx.fillRect(119,24,67,129)
+  ctx.fillStyle='#258573';ctx.fillRect(215,41,67,112)
+  const file=new File([await new Promise(r=>canvas.toBlob(r))],'实验结果.png',{type:'image/png'})
+  const data=new DataTransfer()
+  data.items.add(file)
+  document.querySelector('.composer textarea').dispatchEvent(new ClipboardEvent('paste',{bubbles:true,cancelable:true,clipboardData:data}))
+})
+const hasImage=i=>ui.model.requests[i]?.includes('data:image/png;base64,')
+try{
+  await editor().waitFor()
+  await paste()
+  await pictures().first().waitFor({timeout:2500})
+  await btn('预览 实验结果.png').click()
+  await ui.page.locator('dialog img').waitFor()
+  await btn('关闭对话框').click()
+  await editor().fill('帮我检查这张图的标注。')
+  await btn('新对话').click()
+  await until(async()=>await editor().inputValue()==='')
+  assert.equal(await pictures().count(),0)
+  await ui.page.locator('.side-scroll section').filter({hasText:'最近对话'}).locator('.entry').filter({hasText:'草稿'}).first().click()
+  await pictures().first().waitFor()
+  await ui.restart()
+  await pictures().first().waitFor()
+  assert.equal(await editor().inputValue(),'帮我检查这张图的标注。')
+  await btn('移除 实验结果.png').click()
+  await until(async()=>await pictures().count()===0)
+  const file=await ui.page.waitForSelector('input[type=file]',{state:'attached'})
+  const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=','base64')
+  await file.setInputFiles({name:'小图.png',mimeType:'image/png',buffer:png})
+  await pictures().first().waitFor()
+  assert.equal(ui.model.requests.length,0)
+  await btn('发送').click()
+  await until(()=>ui.model.requests.length===1)
+  assert.ok(hasImage(0))
+  assert.ok(!ui.model.requests[0].includes('小图.png'))
+  await until(async()=>await pictures().count()===0)
+  await paste()
+  await pictures().first().waitFor()
+  await editor().fill('插入第二张图')
+  await btn('插入').click()
+  await until(async()=>await pictures().count()===0)
+  await paste()
+  await pictures().first().waitFor()
+  await editor().fill('下一轮的问题')
+  await ui.capture('photo')
+  await btn('下一轮发送').click()
+  await btn('撤回').click()
+  await pictures().first().waitFor()
+  assert.equal(await editor().inputValue(),'下一轮的问题')
+  await btn('移除 实验结果.png').click()
+  await editor().fill('待发送')
+  release()
+  await ui.page.getByText('图文回复 2',{exact:true}).waitFor()
+  await btn('发送').waitFor()
+  assert.equal(ui.model.requests.length,2)
+  assert.ok((ui.model.requests[1].match(/data:image\/png/g)||[]).length>=2)
+  await ui.restart()
+  await until(async()=>await ui.page.locator('.log .photos img').count()===2)
+  assert.equal(await editor().inputValue(),'待发送')
+  assert.equal(await pictures().count(),0)
+  console.log('通过图片选择、模拟粘贴、放大、删除、切换、重启、图文投递、插入和队列撤回')
+} catch(e){
+  console.log((await ui.page.locator('body').innerText()).slice(-700))
+  await ui.capture('photo-failed').catch(()=>{})
+  throw e
+}finally{release();await ui.close()}

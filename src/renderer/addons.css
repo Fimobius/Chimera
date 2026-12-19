@@ -1,0 +1,64 @@
+.addon-tags{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0;max-width:100%;padding:1px 4px 8px}
+.addon-tags>span{display:inline-flex;align-items:center;gap:4px;font-size:12px;max-width:min(100%,290px);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 15%,var(--line));background:var(--tint);border-radius:8px;padding:3px 6px}
+.addon-tags>span>.lucide{width:14px;height:14px}
+.addon-tags .btn:has(>svg:only-child){min-height:17px;padding:2px}
+.addon-palette{position:fixed;z-index:14;display:flex;flex-direction:column;border-radius:17px;border:1px solid var(--line);background:var(--bg);box-shadow:var(--shadow);overflow:hidden;font-size:13px}
+.addon-head,.addon-hint{padding:6px 11px 6px 16px;color:var(--muted);font-size:12px}
+.addon-head b{font-weight:600;color:var(--ink)}
+.addon-head .btn{min-height:25px}
+.addon-head .btn svg{width:15px;height:15px}
+.addon-hint{border-top:1px solid var(--line);padding-block:8px;font-size:11.5px}
+.addon-empty{padding:13px 12px 16px;color:var(--muted)}
+.addon-options{overflow:auto;padding:0 5px 4px}
+.addon-options button{display:flex;align-items:center;gap:11px;width:100%;border-radius:10px;padding:8px 12px}
+.addon-options button>svg{color:var(--soft)}
+.addon-options button>small{max-width:35%;text-align:right}
+.addon-options button[aria-selected=true]{background:var(--tint)}
+.addon-options button[aria-selected=true]>svg{color:var(--accent)}
+.addon-desc{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.addon-desc small{font-size:12px}
+.btn.show-addons{font-size:13px;font-weight:500;letter-spacing:1px;color:var(--soft)}
+@container (max-width:540px){.btn.show-addons{display:none}}
+
+dialog.wide:has(.addon-center){width:min(840px,92vw);max-height:94vh}
+dialog:has(.addon-center) .modal-title{margin-bottom:11px}
+.addon-center{display:flex;flex-direction:column;gap:13px;min-width:0;font-size:13px;color:var(--ink);text-align:left}
+.shelf-source{gap:4px}
+.shelf-source small{max-width:230px}
+.shelf-source .btn{padding:5px 12px;font-weight:500}
+.shelf-source .selected{background:var(--tint);color:var(--accent)}
+.shelf-search .find{padding:7px 11px;height:36px;background:var(--side);border-color:var(--line)}
+.shelf-search .find input{min-width:0}
+.shelf-search>.btn{flex:none}
+.shelf-tabs{border-bottom:1px solid var(--line);padding:0 1px;gap:18px}
+.shelf-tabs .btn{padding:4px 3px 9px;gap:5px;color:var(--soft);border-radius:0;border-bottom:2px solid transparent}
+.shelf-tabs .btn.picked{font-weight:600;color:var(--ink);border-color:var(--strong)}
+.shelf-tabs small{font-variant-numeric:tabular-nums;font-weight:400}
+.shelf-body,.shelf-message{height:clamp(245px,calc(85vh - 260px),425px);min-height:0}
+.shelf-message{display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--soft);text-align:center}
+.shelf-message p{max-width:365px}
+.shelf-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.23fr);gap:14px}
+.shelf-rows,.shelf-detail{overflow:auto;min-width:0;overscroll-behavior:contain}
+.shelf-rows{padding-right:6px}
+.shelf-rows .btn{padding:10px 12px;text-align:left;width:100%;margin:1px 0;gap:12px}
+.shelf-rows .btn>svg{color:var(--soft)}
+.shelf-rows small{display:block;margin-top:3px}
+.shelf-rows .btn[aria-current=true]{background:var(--tint);color:var(--accent)}
+.shelf-rows .btn[aria-current=true] svg{color:var(--accent)}
+.shelf-detail{background:var(--side);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;padding:18px 21px;overflow-wrap:anywhere;user-select:text}
+.shelf-detail>*{flex-shrink:0}
+.shelf-detail .row>small{min-width:0}
+.shelf-icon{background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:var(--accent)}
+.shelf-detail h3{font-weight:600;font-size:18px;margin:13px 0 4px;line-height:1.35}
+.shelf-detail p{margin:13px 0 18px}
+.shelf-switch{padding:15px 0 5px;border-top:1px solid var(--line);font-size:13px}
+.shelf-effect{margin:2px 0 14px;line-height:1.6}
+.shelf-foot{display:block;line-height:1.6;font-size:12px}
+@media(max-height:690px){
+  .addon-center{gap:6px}
+  dialog:has(.addon-center) .modal-inner{padding:12px 19px}
+  .shelf-body,.shelf-message{height:calc(94vh - 255px)}
+  .shelf-detail{padding:10px 15px}
+  .shelf-detail p,.shelf-detail h3,.shelf-effect{margin-block:5px 8px}
+  .shelf-switch{padding:8px 0 0}
+}

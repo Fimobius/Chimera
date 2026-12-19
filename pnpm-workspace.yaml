@@ -1,0 +1,6 @@
+allowBuilds:
+  esbuild: true
+  electron: true
+minimumReleaseAgeExclude:
+  - electron@45.8.1
+storeDir: .local/pnpm-store

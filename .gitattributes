@@ -1,2 +1,6 @@
-/app/** -text
-/docs/** -text
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.pdf binary
+/docs/11-使用说明.md -text
+/docs/12-版本说明.md -text

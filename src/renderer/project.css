@@ -1,0 +1,73 @@
+.panel{font-size:13px;overscroll-behavior:contain}
+.panel-head{font-weight:600;font-size:15px}
+.panel-head .btn{color:var(--soft)}
+.tabs,.subheading,.memory .row,.note-actions,.evidence summary,.form{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.tabs{justify-content:flex-start;margin:10px 0 16px;border-bottom:1px solid var(--line);gap:clamp(9px,1.2vw,17px)}
+.tabs button{color:var(--muted);height:36px;padding:0 2px;border-bottom:2px solid transparent}
+.tabs button.picked{color:var(--ink);font-weight:600;border-color:var(--strong)}
+.subheading{margin:17px 0 9px;min-height:27px}
+.subheading select{border:1px solid var(--edge);background:var(--bg);padding:4px 6px;border-radius:7px;cursor:pointer}
+.panel>h4{margin:22px 0 10px}
+.preview,.versions{padding:10px 14px;margin:8px 0 14px;border-radius:10px;background:var(--side)}
+.preview .row{justify-content:flex-end}
+.preview p{margin:3px 0 8px}
+.fields{margin-inline:-6px}
+.fields .btn{width:100%;justify-content:flex-start;padding:7px 9px;white-space:normal;overflow-wrap:anywhere}
+.fields .btn svg{color:var(--muted);width:15px}
+.memory .row{font-size:13px;min-height:33px}
+.memory .toggle{margin-right:6px}
+.fields .btn,.memory,.hits button{text-align:left}
+.panel .outline{border:1px solid var(--line);padding:8px 11px;width:100%}
+.panel .hits button{display:block;white-space:normal;border-bottom:1px solid var(--line);width:100%;padding:11px 6px;overflow-wrap:anywhere}
+.panel .hits button:hover{background:var(--hover)}
+.hits span{display:block}
+.note-edit,.note-view{height:min(340px,40vh);overflow:auto;margin:12px 0;resize:vertical}
+.note-view{border-top:1px solid var(--line);padding:12px 3px}
+.form{flex-direction:column;align-items:stretch;gap:12px}
+.form label{font-size:13px}
+.form input:not([type=checkbox]),.form textarea{display:block;margin-top:6px;resize:vertical}
+.versions,.text-preview{max-height:45vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.text-preview,.versions pre,.modal-inner details pre{font:inherit;white-space:pre-wrap}
+.versions summary,.evidence summary{cursor:pointer}
+.panel .evidence{border-bottom:1px solid var(--line);padding:9px 1px;overflow-wrap:anywhere}
+.evidence summary{font-weight:500}
+.evidence small{flex:none;color:var(--amber)}
+.evidence .prose{padding:6px 0}
+button.link{white-space:normal;overflow-wrap:anywhere;color:var(--accent);text-align:left}
+
+.note-choices{max-height:46vh;overflow:auto}
+.choice{padding:10px 3px;border-top:1px solid var(--line)}
+.choice label{font-weight:600;cursor:pointer}
+.choice summary{margin:4px 0 0 22px;color:var(--muted);font-size:12.5px;overflow-wrap:anywhere;cursor:pointer}
+.choice pre{padding:10px;overflow-wrap:anywhere;max-height:220px;overflow:auto}
+
+.job{padding:14px 0;border-top:1px solid var(--line)}
+.job summary{margin:9px 0;overflow-wrap:anywhere;cursor:pointer}
+.job .prose,.job pre{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.job .row{gap:5px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.compare>div{min-width:0}
+.authorize{font-size:13px;color:var(--soft)}
+.review-answer{max-height:25vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.review-answer pre{white-space:pre-wrap}
+
+.figures h4{margin:18px 0 10px}
+.figure-wrap{overflow:hidden}
+.figure-wrap iframe,.figure-source{display:block;width:100%;height:300px;margin:8px 0;border:1px solid var(--line);border-radius:10px;background:white}
+.figure-source{background:var(--side);overflow:auto;white-space:pre-wrap;padding:9px;font-size:12px}
+dialog.wide:has(.figure-wrap.large){width:90vw}
+.large.figure-wrap iframe,.large .figure-source{height:60vh}
+
+dialog.wide:has(.opinions){width:min(920px,90vw)}
+.opinions{width:100%;table-layout:fixed;border-collapse:collapse;overflow-wrap:anywhere;text-align:left;font-size:14px}
+.opinions th,.opinions td{padding:12px;vertical-align:top;border-bottom:1px solid var(--line)}
+.opinions th{font-weight:600}
+.opinions thead{background:var(--side)}
+.opinions th:first-child{width:96px}
+.opinions .prose p{margin:0;font-size:inherit;color:inherit}
+.opinions+*+details>summary{cursor:pointer;color:var(--soft)}
+.versions .revision{border-bottom:1px solid var(--line);padding:6px 0 12px}
+.versions .revision .row{margin-bottom:5px}
+.form select,.subheading select{max-width:70%}
+.evidence>.row{flex-wrap:wrap;gap:2px}
+.evidence>.row .btn{padding-inline:5px;font-size:12px}
